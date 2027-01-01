@@ -115,25 +115,25 @@
 
             <!-- Video Player -->
             <div class="rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden">
-              <div id="video-stage" class="relative aspect-video bg-zinc-950 flex flex-col justify-between p-5 sm:p-6 select-none">
-                <div class="flex items-center justify-between z-10">
-                  <span id="player-chapter-badge" class="px-3 py-1 rounded-md bg-white/10 text-white text-xs font-medium">بخش ۰۱ از ۱۰</span>
-                  <div class="flex items-center gap-2">
+              <div id="video-stage" class="relative min-h-[230px] sm:aspect-video bg-zinc-950 flex flex-col justify-between p-4 sm:p-6 select-none">
+                <div class="flex items-center justify-between gap-2 z-10">
+                  <span id="player-chapter-badge" class="px-2.5 sm:px-3 py-1 rounded-md bg-white/10 text-white text-[11px] sm:text-xs font-medium">بخش ۰۱ از ۱۰</span>
+                  <div class="flex items-center gap-1.5 sm:gap-2">
                     <button id="speed-btn" onclick="cyclePlaybackSpeed()" aria-label="تغییر سرعت پخش" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-zinc-200 text-[11px] font-mono transition">1x</button>
-                    <span class="px-3 py-1 rounded-md bg-white/10 text-zinc-200 text-xs font-mono">
+                    <span class="px-2.5 sm:px-3 py-1 rounded-md bg-white/10 text-zinc-200 text-[11px] sm:text-xs font-mono">
                       <span id="player-current-time">00:00</span> / 01:00
                     </span>
                   </div>
                 </div>
 
-                <div class="my-auto text-center space-y-3 z-10">
-                  <button id="player-toggle-btn" onclick="togglePlay()" aria-label="پخش یا توقف ویدیو" class="w-16 h-16 mx-auto rounded-full bg-white hover:bg-zinc-200 text-zinc-950 flex items-center justify-center shadow-lg transition transform hover:scale-105">
-                    <svg id="play-icon" class="w-7 h-7 mr-[-2px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    <svg id="pause-icon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <div class="my-auto text-center space-y-2.5 sm:space-y-3 z-10 py-3">
+                  <button id="player-toggle-btn" onclick="togglePlay()" aria-label="پخش یا توقف ویدیو" class="w-12 h-12 sm:w-16 sm:h-16 mx-auto rounded-full bg-white hover:bg-zinc-200 text-zinc-950 flex items-center justify-center shadow-lg transition transform hover:scale-105">
+                    <svg id="play-icon" class="w-6 h-6 sm:w-7 sm:h-7 mr-[-2px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pause-icon" class="w-6 h-6 sm:w-7 sm:h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                   </button>
                   <div id="player-idle-caption" class="transition-opacity duration-300">
-                    <h3 id="player-overlay-title" class="text-base sm:text-lg font-bold text-white"></h3>
-                    <p class="text-[11px] text-zinc-400 mt-1">کلید Space برای پخش/توقف • کلیدهای چپ و راست برای تغییر بخش</p>
+                    <h3 id="player-overlay-title" class="text-sm sm:text-lg font-bold text-white px-2"></h3>
+                    <p class="hidden sm:block text-[11px] text-zinc-400 mt-1">کلید Space برای پخش/توقف • کلیدهای چپ و راست برای تغییر بخش</p>
                   </div>
                 </div>
 
@@ -156,9 +156,9 @@
                   <span id="detail-kicker" class="text-xs font-semibold text-zinc-500">توضیحات بخش ۰۱</span>
                   <h3 id="detail-title" class="text-lg font-extrabold text-zinc-950 mt-0.5"></h3>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button onclick="prevChapter()" class="px-3 py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-700 transition">→ قبلی</button>
-                  <button onclick="nextChapter()" class="px-3 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-xs font-semibold text-white transition">بعدی ←</button>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  <button onclick="prevChapter()" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-700 transition">→ قبلی</button>
+                  <button onclick="nextChapter()" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-xs font-semibold text-white transition">بعدی ←</button>
                 </div>
               </div>
 
@@ -680,7 +680,7 @@
             </div>
             <input id="rating-author-input" type="text" placeholder="نام شما (مثلاً: علی رضایی)" class="w-full px-3.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200 focus:border-zinc-950 focus:bg-white focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
             <textarea id="rating-comment-input" rows="2" placeholder="تجربه خود از کیفیت کد و امکانات محصول را بنویسید..." class="w-full px-3.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200 focus:border-zinc-950 focus:bg-white focus:outline-none text-xs text-zinc-900 placeholder-zinc-400"></textarea>
-            <button type="submit" class="px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+            <button type="submit" class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
               ثبت امتیاز ۵ ستاره
             </button>
           </form>
@@ -696,7 +696,7 @@
             <p class="text-xs text-zinc-600 leading-relaxed">
               برای حفظ اعتبار میانگین امتیازها، فقط کاربرانی که این محصول را خریداری کرده‌اند می‌توانند از ۱ تا ۵ ستاره امتیاز بدهند. (در این دمو پس از افزودن به سبد و زدن دکمه «تسویه‌حساب آنلاین»، فرم امتیازدهی برای شما باز می‌شود.)
             </p>
-            <button onclick="addSelectedPlanToCart()" class="px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+            <button onclick="addSelectedPlanToCart()" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
               خرید محصول و تست امتیازدهی
             </button>
           </div>

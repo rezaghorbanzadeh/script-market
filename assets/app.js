@@ -492,12 +492,12 @@ function renderProductCard(product) {
         ${product.tech.map(t => `<span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 text-[11px] font-medium">${t}</span>`).join('')}
       </div>
 
-      <div class="mt-auto pt-4 mt-4 border-t border-zinc-100 flex items-center justify-between gap-3">
+      <div class="mt-auto pt-4 mt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-[11px] text-zinc-400 block">شروع قیمت از</span>
           <span class="text-sm font-bold text-zinc-950">${formatPrice(product.price)}</span>
         </div>
-        <a href="${url}" class="px-3.5 py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-medium transition">
+        <a href="${url}" class="w-full sm:w-auto text-center px-4 py-2.5 sm:py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-medium transition">
           مشاهده پکیج‌ها
         </a>
       </div>

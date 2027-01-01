@@ -5,11 +5,13 @@
   font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
 }
 
+html,
 body {
   font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
   scroll-behavior: smooth;
   background-color: #fafafa;
   color: #09090b;
+  overflow-x: hidden;
 }
 
 /* Subtle light scrollbar */
