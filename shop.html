@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه محصولات و اسکریپت‌ها | اسکریپت‌مارکت</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-[#fafafa] text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" aria-label="باز کردن منو" class="md:hidden p-2 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-zinc-950 flex items-center justify-center font-black text-white text-sm">S</div>
+          <span class="font-bold text-base tracking-tight text-zinc-950">اسکریپت‌مارکت</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="text-zinc-950 font-semibold">فروشگاه</a>
+        <a href="product.html?id=shoes-shop-pro#videos" class="hover:text-zinc-950 transition">۱۰ ویدیو آموزشی</a>
+        <a href="about.html" class="hover:text-zinc-950 transition">درباره ما</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCartDrawer()" aria-label="باز کردن سبد خرید" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-800 transition">
+          <svg class="w-4 h-4 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">سبد خرید</span>
+          <span data-cart-count class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-zinc-950 text-white leading-none">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 md:hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-zinc-950/30 backdrop-blur-xs"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white border-l border-zinc-200 p-5 flex flex-col justify-between shadow-xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
+          <span class="font-bold text-zinc-950">منوی سایت</span>
+          <button onclick="toggleMobileMenu(false)" aria-label="بستن منو" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100">✕</button>
+        </div>
+        <nav class="flex flex-col gap-1.5 text-sm font-medium text-zinc-600">
+          <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">خانه</a>
+          <a href="shop.html" class="px-3 py-2.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold">فروشگاه</a>
+          <a href="product.html?id=shoes-shop-pro#videos" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">۱۰ ویدیو آموزشی</a>
+          <a href="about.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">درباره ما</a>
+        </nav>
+      </div>
+      <a href="product.html?id=shoes-shop-pro" class="w-full py-3 rounded-lg bg-zinc-950 text-white text-center text-xs font-semibold">
+        بررسی اسکریپت فروشگاه‌ساز
+      </a>
+    </div>
+  </div>
+
+  <!-- Minimal Breadcrumb & Title Strip -->
+  <section class="py-8 border-b border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs text-zinc-500 mb-1.5">
+          <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+          <span>/</span>
+          <span class="text-zinc-950 font-medium">فروشگاه</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-zinc-950 tracking-tight">فروشگاه اسکریپت‌ها و ماژول‌ها</h1>
+      </div>
+      <p class="text-xs text-zinc-500">روی هر محصول کلیک کنید تا وارد صفحه معرفی، ۱۰ ویدیو و انتخاب پکیج شوید.</p>
+    </div>
+  </section>
+
+  <!-- Real Marketplace 2-Column Layout: Sticky Filter Sidebar (3 cols) + Product Grid (9 cols) -->
+  <main class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Sidebar Filters (UI8 / Gumroad / ThemeForest Pattern) -->
+        <aside class="lg:col-span-3 lg:sticky lg:top-24 rounded-2xl bg-white border border-zinc-200 p-5 space-y-6">
+          <div>
+            <label for="shop-search" class="text-xs font-bold text-zinc-950 block mb-2">جستجو</label>
+            <div class="relative">
+              <input id="shop-search" type="search" placeholder="نام محصول یا تکنولوژی..." class="w-full pr-9 pl-3 py-2 rounded-lg bg-zinc-50 border border-zinc-200 focus:border-zinc-950 focus:bg-white focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
+              <svg class="w-4 h-4 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="border-t border-zinc-100 pt-5">
+            <span class="text-xs font-bold text-zinc-950 block mb-3">دسته‌بندی</span>
+            <div id="shop-filters" class="flex flex-col gap-1"></div>
+          </div>
+
+          <div class="border-t border-zinc-100 pt-5">
+            <label class="flex items-center gap-2.5 cursor-pointer text-xs text-zinc-700">
+              <input id="shop-ai-only" type="checkbox" class="rounded border-zinc-300 text-zinc-950 focus:ring-zinc-950" />
+              <span>دارای پکیج دستیار هوش مصنوعی</span>
+            </label>
+          </div>
+
+          <button onclick="resetShopFilters()" class="w-full py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-medium text-zinc-600 transition">
+            پاک کردن فیلترها
+          </button>
+        </aside>
+
+        <!-- Main Grid Area (9 cols) -->
+        <div class="lg:col-span-9 space-y-5">
+          <!-- Results Count + Sort Bar -->
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-zinc-200">
+            <span id="shop-results-count" class="text-xs font-medium text-zinc-500">نمایش ۶ محصول</span>
+            <select id="shop-sort" aria-label="مرتب‌سازی محصولات" class="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 focus:border-zinc-400 focus:outline-none text-xs text-zinc-700">
+              <option value="default">مرتب‌سازی: پیش‌فرض</option>
+              <option value="bestseller">پرفروش‌ترین</option>
+              <option value="cheapest">ارزان‌ترین</option>
+              <option value="expensive">گران‌ترین</option>
+            </select>
+          </div>
+
+          <div id="shop-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+          <div id="shop-empty" class="hidden text-center py-16 rounded-2xl bg-white border border-zinc-200 space-y-3">
+            <p class="text-sm text-zinc-700 font-semibold">محصولی با این فیلتر یا عبارت پیدا نشد.</p>
+            <button onclick="resetShopFilters()" class="px-4 py-2 rounded-lg bg-zinc-950 text-xs text-white font-semibold transition">نمایش همه محصولات</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-500 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© ۱۴۰۵ اسکریپت‌مارکت — فروشگاه تخصصی اسکریپت‌های لاراول و فیلامنت</p>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="text-zinc-950 font-semibold">فروشگاه</a>
+        <a href="product.html?id=shoes-shop-pro" class="hover:text-zinc-950 transition">اسکریپت فروشگاه‌ساز</a>
+        <a href="about.html" class="hover:text-zinc-950 transition">درباره ما</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-zinc-950/30 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white border-r border-zinc-200 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-zinc-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <h3 class="font-bold text-base text-zinc-950">سبد خرید شما</h3>
+        <button id="cart-clear-btn" onclick="clearCart()" class="hidden text-[11px] text-rose-600 hover:text-rose-700 transition">خالی کردن</button>
+      </div>
+      <button onclick="closeCartDrawer()" aria-label="بستن سبد خرید" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-3">
+      <div id="cart-empty-state" class="text-center py-16 space-y-2">
+        <p class="text-sm font-medium text-zinc-500">سبد خرید شما در حال حاضر خالی است.</p>
+      </div>
+      <div id="cart-items-container" class="space-y-3"></div>
+    </div>
+
+    <div class="p-5 border-t border-zinc-200 bg-zinc-50 space-y-3.5">
+      <div class="flex items-center gap-2">
+        <input id="cart-coupon-input" type="text" placeholder="کد تخفیف (نمونه: OFF20)" class="flex-1 px-3 py-2 rounded-lg bg-white border border-zinc-200 focus:border-zinc-400 focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
+        <button onclick="applyDiscountCode()" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-white transition">اعمال</button>
+      </div>
+
+      <div id="cart-discount-row" class="hidden flex items-center justify-between text-xs text-rose-600">
+        <div class="flex items-center gap-2">
+          <span>تخفیف (۲۰٪):</span>
+          <button onclick="clearDiscountCode()" class="text-[10px] underline text-zinc-500 hover:text-zinc-900">حذف</button>
+        </div>
+        <span id="cart-discount-amount" class="font-bold"></span>
+      </div>
+
+      <div id="cart-monthly-row" class="hidden flex items-center justify-between text-xs text-blue-600">
+        <span>اشتراک ماهانه هوش مصنوعی:</span>
+        <span id="cart-monthly-amount" class="font-bold"></span>
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-zinc-600">مبلغ قابل پرداخت:</span>
+        <span id="cart-total-price" class="text-lg font-black text-zinc-950">۰ تومان</span>
+      </div>
+      <button id="cart-checkout-btn" onclick="handleCheckoutDemo()" class="w-full py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-sm transition">
+        ادامه و تسویه‌حساب آنلاین
+      </button>
+    </div>
+  </aside>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    let shopFilter = 'all';
+    let shopSearch = urlParams.get('q') || '';
+    let shopSort = 'default';
+    let aiOnly = false;
+
+    if (shopSearch) {
+      document.getElementById('shop-search').value = shopSearch;
+    }
+
+    const CATEGORIES = [
+      { id: 'all', label: 'همه محصولات' },
+      { id: 'ecommerce', label: 'اسکریپت و فروشگاهی' },
+      { id: 'wordpress', label: 'افزونه‌های وردپرس' },
+      { id: 'ai', label: 'هوش مصنوعی' },
+      { id: 'admin', label: 'پنل مدیریت و انبار' },
+      { id: 'landing', label: 'قالب و رابط کاربری' }
+    ];
+
+    function renderCategorySidebar() {
+      const container = document.getElementById('shop-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat.id).length;
+        const active = shopFilter === cat.id;
+        return `
+          <button onclick="setShopFilter('${cat.id}')" class="w-full text-right px-3 py-2 rounded-lg text-xs flex items-center justify-between transition ${
+            active
+              ? 'font-semibold bg-zinc-950 text-white'
+              : 'font-medium text-zinc-600 hover:bg-zinc-50'
+          }">
+            <span>${cat.label}</span>
+            <span class="text-[11px] ${active ? 'opacity-75' : 'text-zinc-400'}">${new Intl.NumberFormat('fa-IR').format(count)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setShopFilter(catId) {
+      shopFilter = catId;
+      renderCategorySidebar();
+      renderShopGrid();
+    }
+
+    function renderShopGrid() {
+      const grid = document.getElementById('shop-grid');
+      const emptyEl = document.getElementById('shop-empty');
+      const countEl = document.getElementById('shop-results-count');
+
+      let list = PRODUCTS.filter(p => {
+        const matchCat = shopFilter === 'all' || p.category === shopFilter;
+        const q = shopSearch.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.subtitle.toLowerCase().includes(q) ||
+          p.tech.some(t => t.toLowerCase().includes(q));
+        const matchAi = !aiOnly || p.plans.some(pl => pl.monthlyPrice > 0);
+        return matchCat && matchSearch && matchAi;
+      });
+
+      if (shopSort === 'bestseller') list = [...list].sort((a, b) => b.sales - a.sales);
+      else if (shopSort === 'cheapest') list = [...list].sort((a, b) => a.price - b.price);
+      else if (shopSort === 'expensive') list = [...list].sort((a, b) => b.price - a.price);
+
+      countEl.textContent = `نمایش ${new Intl.NumberFormat('fa-IR').format(list.length)} محصول`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = list.map(renderProductCard).join('');
+    }
+
+    function resetShopFilters() {
+      shopFilter = 'all';
+      shopSearch = '';
+      shopSort = 'default';
+      aiOnly = false;
+      document.getElementById('shop-search').value = '';
+      document.getElementById('shop-sort').value = 'default';
+      document.getElementById('shop-ai-only').checked = false;
+      renderCategorySidebar();
+      renderShopGrid();
+    }
+
+    document.getElementById('shop-search').addEventListener('input', e => {
+      shopSearch = e.target.value;
+      renderShopGrid();
+    });
+
+    document.getElementById('shop-sort').addEventListener('change', e => {
+      shopSort = e.target.value;
+      renderShopGrid();
+    });
+
+    document.getElementById('shop-ai-only').addEventListener('change', e => {
+      aiOnly = e.target.checked;
+      renderShopGrid();
+    });
+
+    renderCategorySidebar();
+    renderShopGrid();
+  </script>
+</body>
+</html>

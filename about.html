@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درباره ما | تیم مهندسی و توسعه اسکریپت‌مارکت</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-[#fafafa] text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" aria-label="باز کردن منو" class="md:hidden p-2 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-zinc-950 flex items-center justify-center font-black text-white text-sm">S</div>
+          <span class="font-bold text-base tracking-tight text-zinc-950">اسکریپت‌مارکت</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="hover:text-zinc-950 transition">فروشگاه</a>
+        <a href="product.html?id=shoes-shop-pro#videos" class="hover:text-zinc-950 transition">۱۰ ویدیو آموزشی</a>
+        <a href="about.html" class="text-zinc-950 font-semibold">درباره ما</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCartDrawer()" aria-label="باز کردن سبد خرید" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-800 transition">
+          <svg class="w-4 h-4 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">سبد خرید</span>
+          <span data-cart-count class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-zinc-950 text-white leading-none">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 md:hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-zinc-950/30 backdrop-blur-xs"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white border-l border-zinc-200 p-5 flex flex-col justify-between shadow-xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
+          <span class="font-bold text-zinc-950">منوی سایت</span>
+          <button onclick="toggleMobileMenu(false)" aria-label="بستن منو" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100">✕</button>
+        </div>
+        <nav class="flex flex-col gap-1.5 text-sm font-medium text-zinc-600">
+          <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">خانه</a>
+          <a href="shop.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">فروشگاه</a>
+          <a href="product.html?id=shoes-shop-pro#videos" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">۱۰ ویدیو آموزشی</a>
+          <a href="about.html" class="px-3 py-2.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold">درباره ما</a>
+        </nav>
+      </div>
+      <a href="shop.html" class="w-full py-3 rounded-lg bg-zinc-950 text-white text-center text-xs font-semibold">
+        مشاهده فروشگاه محصولات
+      </a>
+    </div>
+  </div>
+
+  <!-- 1. Origin + Impact Hero -->
+  <section class="pt-14 pb-16 border-b border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700 text-xs font-medium">
+          تیم مهندسی نرم‌افزار و سیستم‌های فروشگاهی
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-950 leading-[1.25] tracking-tight">
+          ما نرم‌افزارهایی می‌سازیم که کسب‌وکارها واقعاً با آن‌ها بفروشند.
+        </h1>
+        <p class="text-base text-zinc-600 leading-relaxed">
+          اسکریپت‌مارکت از دل پروژه‌های واقعی فروشگاهی متولد شد؛ جایی که دیدیم بسیاری از سیستم‌های آماده یا کدهای بسته و غیرقابل توسعه دارند، یا با امکانات بازار ایران (تقویم شمسی، درگاه‌های بانکی و انبارداری دقیق) هماهنگ نیستند. هدف ما ارائه سورس‌کدهای تمیز، ماژولار و مجهز به هوش مصنوعی با مستندات ویدیویی شفاف است.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6">
+          <div class="text-3xl font-black text-zinc-950">۳۵+</div>
+          <div class="text-xs text-zinc-500 mt-1">ماژول مستقل و تست‌شده</div>
+        </div>
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6">
+          <div class="text-3xl font-black text-zinc-950">۵۲۰+</div>
+          <div class="text-xs text-zinc-500 mt-1">فروشگاه و پروژه فعال</div>
+        </div>
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6">
+          <div class="text-3xl font-black text-zinc-950">۱۰۰٪</div>
+          <div class="text-xs text-zinc-500 mt-1">سورس‌کد باز بدون رمزگذاری</div>
+        </div>
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6">
+          <div class="text-3xl font-black text-zinc-950">۲۴ ساعته</div>
+          <div class="text-xs text-zinc-500 mt-1">پاسخگویی فنی و پشتیبانی</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Engineering Philosophy -->
+  <section class="py-16 border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold text-zinc-500">فلسفه مهندسی</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-zinc-950 mt-1">چطور محصولات را طراحی و عرضه می‌کنیم؟</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl bg-white border border-zinc-200 p-6 space-y-3">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-zinc-950 text-white font-bold items-center justify-center text-xs">۰۱</span>
+          <h3 class="text-base font-bold text-zinc-950">معماری ماژولار واقعی</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">تمام قابلیت‌ها در ماژول‌های مستقل پیاده‌سازی می‌شوند تا بدون شکستن هسته سیستم، هر بخش را توسعه دهید.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-zinc-200 p-6 space-y-3">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-zinc-950 text-white font-bold items-center justify-center text-xs">۰۲</span>
+          <h3 class="text-base font-bold text-zinc-950">شفافیت قبل از خرید</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">به جای شعار تبلیغاتی، تمام بخش‌های محصول را با ۱۰ ویدیوی کوتاه ۱ دقیقه‌ای قبل از خرید به شما نشان می‌دهیم.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-zinc-200 p-6 space-y-3">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-zinc-950 text-white font-bold items-center justify-center text-xs">۰۳</span>
+          <h3 class="text-base font-bold text-zinc-950">هوش مصنوعی کاربردی</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">اتصال اختیاری به دستیار پاسخگو و تولید محتوای خودکار تا هزینه‌های تولید محتوا و پشتیبانی را کاهش دهید.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-zinc-200 p-6 space-y-3">
+          <span class="inline-flex w-8 h-8 rounded-lg bg-zinc-950 text-white font-bold items-center justify-center text-xs">۰۴</span>
+          <h3 class="text-base font-bold text-zinc-950">پشتیبانی مهندسی</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">پاسخگویی مستقیم توسط برنامه‌نویسان پروژه از طریق تیکت، به همراه آپدیت‌های مداوم امنیت و امکانات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Team -->
+  <section class="py-16 border-b border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold text-zinc-500">تیم سازنده</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-zinc-950 mt-1">مهندسان و طراحان پشت اسکریپت‌مارکت</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-zinc-950 flex items-center justify-center text-sm font-black text-white shrink-0">ع.م</div>
+            <div>
+              <h3 class="font-bold text-zinc-950 text-base">علی محمدی</h3>
+              <span class="text-xs text-zinc-500">معمار نرم‌افزار و لاراول</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            طراح ساختار ۳۵ ماژول هسته و سیستم انبارداری اتمیک (Stock Ledger)؛ متخصص بهینه‌سازی کوئری‌ها و معماری PHP 8.3.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-zinc-950 flex items-center justify-center text-sm font-black text-white shrink-0">س.ک</div>
+            <div>
+              <h3 class="font-bold text-zinc-950 text-base">سارا کریمی</h3>
+              <span class="text-xs text-zinc-500">طراح UI/UX و Filament 5</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            مسئول طراحی رابط کاربری راست‌چین با Tailwind CSS v4، تجربه کاربری پنل مدیریت و جریان خرید سریع مشتریان.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#fafafa] border border-zinc-200 p-6 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-zinc-950 flex items-center justify-center text-sm font-black text-white shrink-0">ر.ن</div>
+            <div>
+              <h3 class="font-bold text-zinc-950 text-base">رضا نادری</h3>
+              <span class="text-xs text-zinc-500">مهندس هوش مصنوعی و API</span>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            توسعه‌دهنده ماژول‌های AiAgent و AiContent، صف‌های پردازش و اتصال پایدار مدل‌های زبانی به فروشگاه‌های آنلاین.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tech Stack & CTA -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-base font-bold text-zinc-950">تکنولوژی‌های استاندارد در تمام محصولات ما</h3>
+          <p class="text-xs text-zinc-500 mt-1">به‌روزترین ابزارهای اکوسیستم PHP و فرانت‌اند بدون وابستگی‌های منسوخ</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800">Laravel 13</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800">Filament 5</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800">Livewire 4</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800">Tailwind CSS v4</span>
+          <span class="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-800">Shetabit & Jalali</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-zinc-950 text-white p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="text-2xl sm:text-3xl font-black">آماده شروع پروژه فروشگاه خود هستید؟</h2>
+          <p class="text-sm text-zinc-400">
+            محصولات ما را در فروشگاه بررسی کنید یا با تماشای ۱۰ ویدیوی آموزشی، با جزئیات فنی اسکریپت فروشگاه‌ساز آشنا شوید.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="shop.html" class="px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs transition">
+            ورود به فروشگاه محصولات
+          </a>
+          <a href="product.html?id=shoes-shop-pro#videos" class="px-5 py-3 rounded-xl border border-zinc-700 hover:bg-zinc-800 text-white font-semibold text-xs transition">
+            تماشای ۱۰ ویدیو
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© ۱۴۰۵ اسکریپت‌مارکت — تیم مهندسی و توسعه محصولات نرم‌افزاری</p>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="hover:text-zinc-950 transition">فروشگاه</a>
+        <a href="product.html?id=shoes-shop-pro" class="hover:text-zinc-950 transition">اسکریپت فروشگاه‌ساز</a>
+        <a href="about.html" class="text-zinc-950 font-semibold">درباره ما</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-zinc-950/30 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white border-r border-zinc-200 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-zinc-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <h3 class="font-bold text-base text-zinc-950">سبد خرید شما</h3>
+        <button id="cart-clear-btn" onclick="clearCart()" class="hidden text-[11px] text-rose-600 hover:text-rose-700 transition">خالی کردن</button>
+      </div>
+      <button onclick="closeCartDrawer()" aria-label="بستن سبد خرید" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-3">
+      <div id="cart-empty-state" class="text-center py-16 space-y-2">
+        <p class="text-sm font-medium text-zinc-500">سبد خرید شما در حال حاضر خالی است.</p>
+      </div>
+      <div id="cart-items-container" class="space-y-3"></div>
+    </div>
+
+    <div class="p-5 border-t border-zinc-200 bg-zinc-50 space-y-3.5">
+      <div class="flex items-center gap-2">
+        <input id="cart-coupon-input" type="text" placeholder="کد تخفیف (نمونه: OFF20)" class="flex-1 px-3 py-2 rounded-lg bg-white border border-zinc-200 focus:border-zinc-400 focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
+        <button onclick="applyDiscountCode()" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-white transition">اعمال</button>
+      </div>
+
+      <div id="cart-discount-row" class="hidden flex items-center justify-between text-xs text-rose-600">
+        <div class="flex items-center gap-2">
+          <span>تخفیف (۲۰٪):</span>
+          <button onclick="clearDiscountCode()" class="text-[10px] underline text-zinc-500 hover:text-zinc-900">حذف</button>
+        </div>
+        <span id="cart-discount-amount" class="font-bold"></span>
+      </div>
+
+      <div id="cart-monthly-row" class="hidden flex items-center justify-between text-xs text-blue-600">
+        <span>اشتراک ماهانه هوش مصنوعی:</span>
+        <span id="cart-monthly-amount" class="font-bold"></span>
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-zinc-600">مبلغ قابل پرداخت:</span>
+        <span id="cart-total-price" class="text-lg font-black text-zinc-950">۰ تومان</span>
+      </div>
+      <button id="cart-checkout-btn" onclick="handleCheckoutDemo()" class="w-full py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-sm transition">
+        ادامه و تسویه‌حساب آنلاین
+      </button>
+    </div>
+  </aside>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

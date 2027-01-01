@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرفی کامل اسکریپت فروشگاه‌ساز + ۱۰ ویدیوی آموزشی | اسکریپت‌مارکت</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-[#fafafa] text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white pb-24 lg:pb-0">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" aria-label="باز کردن منو" class="md:hidden p-2 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-zinc-950 flex items-center justify-center font-black text-white text-sm">S</div>
+          <span class="font-bold text-base tracking-tight text-zinc-950">اسکریپت‌مارکت</span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="hover:text-zinc-950 transition">فروشگاه</a>
+        <a href="#videos" class="text-zinc-950 font-semibold">۱۰ ویدیو آموزشی</a>
+        <a href="about.html" class="hover:text-zinc-950 transition">درباره ما</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCartDrawer()" aria-label="باز کردن سبد خرید" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-800 transition">
+          <svg class="w-4 h-4 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">سبد خرید</span>
+          <span data-cart-count class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-zinc-950 text-white leading-none">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 md:hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-zinc-950/30 backdrop-blur-xs"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white border-l border-zinc-200 p-5 flex flex-col justify-between shadow-xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
+          <span class="font-bold text-zinc-950">منوی محصول</span>
+          <button onclick="toggleMobileMenu(false)" aria-label="بستن منو" class="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-950 hover:bg-zinc-100">✕</button>
+        </div>
+        <nav class="flex flex-col gap-1.5 text-sm font-medium text-zinc-600">
+          <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">خانه</a>
+          <a href="shop.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">فروشگاه</a>
+          <a href="#videos" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold">۱۰ ویدیو آموزشی</a>
+          <a href="about.html" class="px-3 py-2.5 rounded-lg hover:bg-zinc-50 hover:text-zinc-950 transition">درباره ما</a>
+        </nav>
+      </div>
+      <button onclick="toggleMobileMenu(false); addSelectedPlanToCart()" class="w-full py-3 rounded-lg bg-zinc-950 text-white text-center text-xs font-semibold">
+        افزودن پکیج انتخابی به سبد
+      </button>
+    </div>
+  </div>
+
+  <!-- Real Gumroad / UI8 / LemonSqueezy Split-Column PDP -->
+  <main class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Breadcrumb -->
+      <div class="flex items-center gap-2 text-xs text-zinc-500 mb-6">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <span>/</span>
+        <a href="shop.html" class="hover:text-zinc-950 transition">فروشگاه</a>
+        <span>/</span>
+        <span id="product-breadcrumb" class="text-zinc-950 font-medium">اسکریپت فروشگاه‌ساز</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- LEFT/MAIN SCROLLING COLUMN (8 cols): Video Stage FIRST at top, then Description, 10 Chapters, 35 Modules, Tech Tabs -->
+        <div class="lg:col-span-8 space-y-10">
+
+          <!-- Title & Meta Above Media -->
+          <div class="space-y-4">
+            <div id="product-badges" class="flex flex-wrap items-center gap-2"></div>
+            <h1 id="product-title" class="text-2xl sm:text-4xl font-black text-zinc-950 leading-[1.25] tracking-tight"></h1>
+            <p id="product-description" class="text-sm sm:text-base text-zinc-600 leading-relaxed"></p>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-zinc-500 pt-1">
+              <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                آخرین آپدیت: همین هفته (v2.4.0)
+              </span>
+              <span>•</span>
+              <span>سازگار با PHP 8.3+ / MySQL 8</span>
+              <span>•</span>
+              <a href="#ratings-section" id="product-trust-sales" class="text-zinc-800 hover:text-blue-600 font-semibold transition">★ ۴٫۸ (۴ نظر) • ۱۲۸ خرید موفق</a>
+            </div>
+          </div>
+
+          <!-- Top Video Walkthrough Stage + 10 Chapters (Right in the first viewport!) -->
+          <section id="videos" class="space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="text-base sm:text-lg font-extrabold text-zinc-950">تور ویدیویی ۱۰ بخشی (هر بخش ۱ دقیقه)</h2>
+              <div class="flex items-center gap-2.5 text-xs text-zinc-500">
+                <span>مشاهده‌شده: <strong id="watched-count" class="text-zinc-950">۱</strong>/۱۰</span>
+                <div class="w-20 h-1.5 rounded-full bg-zinc-200 overflow-hidden">
+                  <div id="watched-progress-bar" class="h-full bg-zinc-950 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Player -->
+            <div class="rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden">
+              <div id="video-stage" class="relative aspect-video bg-zinc-950 flex flex-col justify-between p-5 sm:p-6 select-none">
+                <div class="flex items-center justify-between z-10">
+                  <span id="player-chapter-badge" class="px-3 py-1 rounded-md bg-white/10 text-white text-xs font-medium">بخش ۰۱ از ۱۰</span>
+                  <div class="flex items-center gap-2">
+                    <button id="speed-btn" onclick="cyclePlaybackSpeed()" aria-label="تغییر سرعت پخش" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-zinc-200 text-[11px] font-mono transition">1x</button>
+                    <span class="px-3 py-1 rounded-md bg-white/10 text-zinc-200 text-xs font-mono">
+                      <span id="player-current-time">00:00</span> / 01:00
+                    </span>
+                  </div>
+                </div>
+
+                <div class="my-auto text-center space-y-3 z-10">
+                  <button id="player-toggle-btn" onclick="togglePlay()" aria-label="پخش یا توقف ویدیو" class="w-16 h-16 mx-auto rounded-full bg-white hover:bg-zinc-200 text-zinc-950 flex items-center justify-center shadow-lg transition transform hover:scale-105">
+                    <svg id="play-icon" class="w-7 h-7 mr-[-2px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pause-icon" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                  <div id="player-idle-caption" class="transition-opacity duration-300">
+                    <h3 id="player-overlay-title" class="text-base sm:text-lg font-bold text-white"></h3>
+                    <p class="text-[11px] text-zinc-400 mt-1">کلید Space برای پخش/توقف • کلیدهای چپ و راست برای تغییر بخش</p>
+                  </div>
+                </div>
+
+                <div class="space-y-2 z-10">
+                  <div onclick="seekVideo(event)" class="w-full h-1.5 rounded-full bg-zinc-800 cursor-pointer overflow-hidden">
+                    <div id="video-progress-bar" class="h-full bg-white rounded-full transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-zinc-500">
+                    <span>کیفیت HD ۱۰۸۰p</span>
+                    <span>مدت: ۱ دقیقه</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Chapter Explanation + Horizontal/Compact 10-Chapter Selector -->
+            <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span id="detail-kicker" class="text-xs font-semibold text-zinc-500">توضیحات بخش ۰۱</span>
+                  <h3 id="detail-title" class="text-lg font-extrabold text-zinc-950 mt-0.5"></h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="prevChapter()" class="px-3 py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-700 transition">→ قبلی</button>
+                  <button onclick="nextChapter()" class="px-3 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-xs font-semibold text-white transition">بعدی ←</button>
+                </div>
+              </div>
+
+              <p id="detail-description" class="text-sm text-zinc-600 leading-relaxed"></p>
+
+              <ul id="detail-bullets" class="grid sm:grid-cols-2 gap-2 text-xs text-zinc-700 bg-zinc-50 border border-zinc-200/70 rounded-xl p-4"></ul>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="text-xs text-zinc-500 ml-1">ماژول‌ها:</span>
+                <div id="detail-modules" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- 10 Chapters Grid Picker -->
+            <div class="rounded-2xl bg-white border border-zinc-200 p-4">
+              <div class="text-xs font-bold text-zinc-950 px-1 pb-3">انتخاب سریع از بین ۱۰ ویدیوی آموزشی:</div>
+              <div id="chapters-list" class="grid sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pl-1 chapter-scroll"></div>
+            </div>
+          </section>
+
+          <!-- Key Features -->
+          <section class="space-y-4">
+            <h2 class="text-lg font-extrabold text-zinc-950">ویژگی‌های کلیدی</h2>
+            <div id="product-features-grid" class="grid sm:grid-cols-2 gap-3"></div>
+          </section>
+
+          <!-- Complete Organized Capabilities & Team Problem-Solving Guide (from all icommerce branches) -->
+          <section id="capabilities-guide" class="space-y-5">
+            <div>
+              <span class="text-xs font-semibold text-zinc-500">جزئیات کامل تمام ماژول‌ها و برنچ‌های پروژه</span>
+              <h2 class="text-xl font-black text-zinc-950 mt-1">چه امکاناتی دارد و کدام مشکل تیم‌های شما را حل می‌کند؟</h2>
+              <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">
+                این سیستم فقط یک ویترین فروش ساده نیست؛ تمام فرآیندهای عملیاتی یک فروشگاه واقعی در ۷ بخش یکپارچه پوشش داده شده است:
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 1. Storefront, Catalog & Stock -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۱. هسته فروشگاه، تنوع کالا و انبارداری اتمیک (Stock Ledger)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">تیم فروش و انبارداری</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> مدیریت محصولات با تنوع نامحدود رنگ و سایز (Variant)، ویژگی‌های فنی (Attribute & Property)، برندها، دسته‌بندی درختی، سبد خرید سریع Livewire، محاسبه روش‌های ارسال و اتصال به درگاه‌های بانکی ایران + اتصال مستقیم به <strong>ترب (Torob)</strong> و سامانه پیامک.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> جلوگیری از فروش کالای ناموجود هنگام هجوم ترافیک (کسر اتمیک موجودی)، حذف خطای انسانی انباردار در تطبیق سایز و رنگ، و همگام‌سازی خودکار قیمت با موتورهای مقایسه قیمت.</li>
+                </ul>
+              </div>
+
+              <!-- 2. Refund & Financial Ledger -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۲. سیستم مرجوعی پیشرفته و دفتر کل پرداخت‌ها (Refund & Ledger)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">تیم مالی و حسابداری</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> فرآیند کامل مرجوعی و استرداد وجه در سطح <strong>کل سفارش یا تک‌آیتم</strong>، ثبت دقیق در دفتر کل پرداخت‌ها (Payment Ledger)، بازگشت خودکار موجودی و صدور خلاصه فاکتور اصلاحی.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> پایان دادن به حساب‌وکتاب دستی و اکسل‌های جداگانه برای سفارش‌های مرجوعی یا لغوشده و شفافیت کامل تراز مالی برای واحد حسابداری.</li>
+                </ul>
+              </div>
+
+              <!-- 3. Customer 360, Club & Campaigns -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۳. پروفایل جامع مشتری (Customer 360)، باشگاه مشتریان و کمپین‌ها</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">تیم بازاریابی و پشتیبانی</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> مشاهده نمای ۳۶۰ درجه هر مشتری (تاریخچه خرید، یادداشت داخلی همکاران، تگ‌گذاری، وضعیت مسدودسازی)، باشگاه امتیازدهی (Club)، کدهای تخفیف، پیشنهادهای ویژه و مدیریت متمرکز کمپین‌های فروش (Campaign).</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> پشتیبانی دیگر مجبور نیست برای شناخت مشتری یا بررسی سوابق او بین چند صفحه جابه‌جا شود؛ مشتریان وفادار به صورت خودکار حفظ و به خرید مجدد تشویق می‌شوند.</li>
+                </ul>
+              </div>
+
+              <!-- 4. Team Task Management (Kanban) -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۴. سیستم تسک‌دهی به کارکنان با بورد کانبان (Task Management)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">مدیران و کل تیم</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> تعریف و ارجاع وظایف روی بورد کانبان (Kanban)، ثبت کامنت، پیوست فایل و ارسال نوتیفیکیشن خودکار به مسئول تسک.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> حذف فراموشی کارهای روزانه بین فروش، انبار و پشتیبانی و بی‌نیازی از خرید اشتراک ابزارهای جانبی مثل ترلو یا تسکولو.</li>
+                </ul>
+              </div>
+
+              <!-- 5. Internal Staff Chat -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۵. چت داخلی پرسنلی با اتاق گفتگو، منشن و ویس (StaffChat)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">هماهنگی تیمی</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> گفتگوی داخلی امن داخل پنل مدیریت با قابلیت ساخت اتاق‌های تخصصی (انبار، فروش، فنی)، منشن کردن همکاران (@mention)، ارسال فایل/تصویر و <strong>پیام صوتی (Voice)</strong>.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> جلوگیری از پخش شدن اطلاعات محرمانه سفارش‌ها در گروه‌های متفرقه پیام‌رسان‌های شخصی و حفظ تمرکز پرسنل داخل یک محیط کاری واحد.</li>
+                </ul>
+              </div>
+
+              <!-- 6. AI Agent & AI Content -->
+              <div class="rounded-2xl bg-white border border-blue-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۶. ایجنت هوشمند مدیریت سیستم (AiAgent) و تولید محتوا (AiContent)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold">اتوماسیون و محتوا</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> APIهای احراز هویت‌شده با Sanctum و <strong>پیش‌نمایش تایید (Dry-Run)</strong> برای کنترل فروش و ورودی/خروجی انبار، ثبت خودکار موجودی با عکس بارنامه، آماده اتصال به ربات تلگرام و بله + ماژول تولید محتوای سئو و انتخاب تصویر با <strong>Serper.dev</strong>.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> کاهش شدید زمان ثبت دستی بارنامه‌ها، دریافت فوری گزارش مدیر بدون نیاز به باز کردن پنل، و حذف هزینه و تاخیر تیم تولید محتوا در نوشتن توضیحات محصولات و مقالات سئو.</li>
+                </ul>
+              </div>
+
+              <!-- 7. Security, Audit Log, Page Builder & Settings -->
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-zinc-950">۷. امنیت دسترسی، لاگ تغییرناپذیر (AuditLog) و صفحه‌ساز (Page Builder)</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">مدیر سیستم و تیم فنی</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-zinc-600 leading-relaxed">
+                  <li><strong class="text-zinc-900">امکانات:</strong> گزارش تغییرناپذیر تمام عملیات مدیران با فیلتر تاریخ شمسی (Immutable Audit Log)، دسترسی‌های چندنقشی (Permission)، مدیریت امن فایل <span class="font-mono">.env</span> از پنل برای سوپرادمین، صفحه‌ساز بلوکی لندینگ و هدر/فوتر + جستجوهای پرتکرار (Trending Search) و سئو.</li>
+                  <li><strong class="text-emerald-700">مشکلی که حل می‌کند:</strong> پاسخگویی شفاف به «چه کسی و چه زمانی قیمت یا موجودی را تغییر داد»، عدم نیاز به برنامه‌نویس برای ساخت صفحات کمپین و امنیت کامل در برابر خطاهای پرسنل.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 35+ Modules Directory (only for main product) -->
+          <section id="modules" class="space-y-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-zinc-950">لیست کامل ۳۵ ماژول مستقل</h2>
+              <p class="text-xs text-zinc-500 mt-1">ساختار ماژولار استاندارد nwidart/laravel-modules</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 space-y-3">
+                <div class="text-xs font-bold text-zinc-950">هسته فروشگاه و کاتالوگ</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-zinc-700">
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Product</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Variant</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Attribute</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Property</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Category</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Brand</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Stock</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Bookmark</span>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 space-y-3">
+                <div class="text-xs font-bold text-zinc-950">فروش، پرداخت و باشگاه</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-zinc-700">
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Cart</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Order</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Payment</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Transport</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Discount</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Campaign</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Offer</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Club</span>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 space-y-3">
+                <div class="text-xs font-bold text-zinc-950">هوش مصنوعی و تیم</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-zinc-700">
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">AiAgent</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">AiContent</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">StaffChat</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">TaskManagement</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Ticket</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">AuditLog</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Permission</span>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-zinc-200 p-5 space-y-3">
+                <div class="text-xs font-bold text-zinc-950">محتوا، سئو و کاربران</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] text-zinc-700">
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Seo</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Blog</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Slider</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Banner</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Menu</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">FAQ</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">Comment</span>
+                  <span class="px-2 py-1 rounded-md bg-zinc-50 border border-zinc-200">User / Client</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Verified Buyer 5-Star Rating & Reviews Section -->
+          <section id="ratings-section" class="space-y-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-zinc-950">امتیازدهی و نظرات خریداران</h2>
+                <p class="text-xs text-zinc-500 mt-0.5">میانگین کل امتیازهای ثبت‌شده توسط خریداران این محصول</p>
+              </div>
+              <span id="rating-verified-badge" class="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-medium">امتیاز ۵ ستاره</span>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-5 items-start">
+              <!-- Summary & 5-to-1 Star Distribution -->
+              <div class="md:col-span-5 rounded-2xl bg-white border border-zinc-200 p-5 space-y-4">
+                <div class="flex items-center gap-4 border-b border-zinc-100 pb-4">
+                  <div id="rating-avg-number" class="text-4xl font-black text-zinc-950">۴٫۸</div>
+                  <div>
+                    <div id="rating-avg-stars" class="text-amber-500 text-base tracking-tight">★★★★★</div>
+                    <div id="rating-total-count" class="text-xs text-zinc-500 mt-0.5">از مجموع ۴ امتیاز</div>
+                  </div>
+                </div>
+                <div id="rating-distribution-bars" class="space-y-2 text-xs"></div>
+              </div>
+
+              <!-- Submit Rating Form (Unlocked for Buyers) -->
+              <div id="rating-form-box" class="md:col-span-7 rounded-2xl bg-white border border-zinc-200 p-5"></div>
+            </div>
+
+            <!-- Reviews List -->
+            <div id="rating-reviews-list" class="grid sm:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- Technical Tabs (Quick Start, Changelog, Reviews) -->
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="switchTechTab('quickstart')" data-tech-tab="quickstart" class="tech-tab-btn px-4 py-2 rounded-lg bg-zinc-950 text-white text-xs font-semibold transition">نصب سریع (Quick Start)</button>
+              <button onclick="switchTechTab('changelog')" data-tech-tab="changelog" class="tech-tab-btn px-4 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-950 text-xs font-medium transition">تاریخچه تغییرات</button>
+              <button onclick="switchTechTab('reviews')" data-tech-tab="reviews" class="tech-tab-btn px-4 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-950 text-xs font-medium transition">نظرات خریداران</button>
+            </div>
+            <div id="tech-tab-content" class="rounded-2xl bg-white border border-zinc-200 p-6"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT STICKY SIDEBAR (4 cols): Gumroad / LemonSqueezy Interactive Package Selector -->
+        <aside id="pricing" class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-white border border-zinc-200 p-6 space-y-5 shadow-xs">
+            <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
+              <div>
+                <span class="text-xs font-bold text-zinc-950 block">انتخاب پکیج و خرید</span>
+                <span class="text-[11px] text-zinc-500">پکیج مورد نظر را انتخاب کنید</span>
+              </div>
+              <span id="product-badge-pill" class="px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-semibold">محصول اصلی</span>
+            </div>
+
+            <!-- Interactive 3-Tier Plan Selector Cards -->
+            <div id="sidebar-plans-list" class="space-y-2.5"></div>
+
+            <!-- Selected Plan Features -->
+            <div class="bg-zinc-50 border border-zinc-200/80 rounded-xl p-4 space-y-2">
+              <div class="text-[11px] font-bold text-zinc-900">امکانات این پکیج:</div>
+              <ul id="selected-plan-items" class="space-y-1.5 text-xs text-zinc-600"></ul>
+            </div>
+
+            <!-- Total Summary & Buy Button -->
+            <div class="pt-2 border-t border-zinc-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-zinc-500">هزینه یک‌بار پرداخت:</span>
+                <span id="selected-plan-price" class="text-xl font-black text-zinc-950"></span>
+              </div>
+              <div id="selected-plan-monthly-row" class="hidden flex items-center justify-between text-xs text-blue-600 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+                <span>اشتراک ماهانه هوش مصنوعی:</span>
+                <span id="selected-plan-monthly" class="font-bold"></span>
+              </div>
+
+              <button onclick="addSelectedPlanToCart()" class="w-full py-3.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-sm transition">
+                افزودن به سبد خرید
+              </button>
+              <p class="text-[11px] text-center text-zinc-400">
+                تحویل آنی سورس‌کد و کلید لایسنس بلافاصله پس از پرداخت
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-500 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© ۱۴۰۵ اسکریپت‌مارکت — پلتفرم تخصصی اسکریپت‌های لاراول و فیلامنت</p>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-zinc-950 transition">خانه</a>
+        <a href="shop.html" class="hover:text-zinc-950 transition">فروشگاه</a>
+        <a href="about.html" class="hover:text-zinc-950 transition">درباره ما</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Purchase Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-200 bg-white/95 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+    <div>
+      <span id="mobile-sticky-plan-name" class="text-[11px] text-zinc-500 block truncate max-w-[180px]">پکیج پایه</span>
+      <span id="mobile-sticky-price" class="text-sm font-black text-zinc-950">۴,۹۰۰,۰۰۰ تومان</span>
+    </div>
+    <button onclick="addSelectedPlanToCart()" class="px-5 py-2.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold shrink-0">
+      افزودن به سبد خرید
+    </button>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="hidden fixed inset-0 z-50 bg-zinc-950/30 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white border-r border-zinc-200 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-zinc-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <h3 class="font-bold text-base text-zinc-950">سبد خرید شما</h3>
+        <button id="cart-clear-btn" onclick="clearCart()" class="hidden text-[11px] text-rose-600 hover:text-rose-700 transition">خالی کردن</button>
+      </div>
+      <button onclick="closeCartDrawer()" aria-label="بستن سبد خرید" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-3">
+      <div id="cart-empty-state" class="text-center py-16 space-y-2">
+        <p class="text-sm font-medium text-zinc-500">سبد خرید شما در حال حاضر خالی است.</p>
+      </div>
+      <div id="cart-items-container" class="space-y-3"></div>
+    </div>
+
+    <div class="p-5 border-t border-zinc-200 bg-zinc-50 space-y-3.5">
+      <div class="flex items-center gap-2">
+        <input id="cart-coupon-input" type="text" placeholder="کد تخفیف (نمونه: OFF20)" class="flex-1 px-3 py-2 rounded-lg bg-white border border-zinc-200 focus:border-zinc-400 focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
+        <button onclick="applyDiscountCode()" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-white transition">اعمال</button>
+      </div>
+
+      <div id="cart-discount-row" class="hidden flex items-center justify-between text-xs text-rose-600">
+        <div class="flex items-center gap-2">
+          <span>تخفیف (۲۰٪):</span>
+          <button onclick="clearDiscountCode()" class="text-[10px] underline text-zinc-500 hover:text-zinc-900">حذف</button>
+        </div>
+        <span id="cart-discount-amount" class="font-bold"></span>
+      </div>
+
+      <div id="cart-monthly-row" class="hidden flex items-center justify-between text-xs text-blue-600">
+        <span>اشتراک ماهانه هوش مصنوعی:</span>
+        <span id="cart-monthly-amount" class="font-bold"></span>
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-zinc-600">مبلغ قابل پرداخت:</span>
+        <span id="cart-total-price" class="text-lg font-black text-zinc-950">۰ تومان</span>
+      </div>
+      <button id="cart-checkout-btn" onclick="handleCheckoutDemo()" class="w-full py-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-sm transition">
+        ادامه و تسویه‌حساب آنلاین
+      </button>
+    </div>
+  </aside>
+
+  <script src="assets/app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get('id') || 'shoes-shop-pro';
+    const currentProduct = PRODUCTS.find(p => p.id === requestedId) || PRODUCTS[0];
+    let selectedPlanIndex = 1; // Default highlight middle or 0
+
+    function selectPlan(idx) {
+      selectedPlanIndex = idx;
+      renderSidebarPlans();
+    }
+
+    function addSelectedPlanToCart() {
+      const plan = currentProduct.plans[selectedPlanIndex] || currentProduct.plans[0];
+      const fullTitle = `${currentProduct.title} - ${plan.name}`;
+      addToCart(currentProduct.id, plan.price, fullTitle, plan.monthlyPrice || 0);
+    }
+
+    function renderSidebarPlans() {
+      const listEl = document.getElementById('sidebar-plans-list');
+      const plan = currentProduct.plans[selectedPlanIndex] || currentProduct.plans[0];
+
+      listEl.innerHTML = currentProduct.plans
+        .map((pl, idx) => {
+          const isSelected = idx === selectedPlanIndex;
+          return `
+            <button onclick="selectPlan(${idx})" class="w-full text-right p-3.5 rounded-xl border transition-all flex items-start justify-between gap-3 ${
+              isSelected
+                ? 'border-zinc-950 bg-zinc-50 ring-1 ring-zinc-950'
+                : 'border-zinc-200 bg-white hover:border-zinc-300'
+            }">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                    isSelected ? 'border-zinc-950 bg-zinc-950' : 'border-zinc-300'
+                  }">
+                    ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                  </span>
+                  <span class="text-xs font-bold text-zinc-950">${pl.name}</span>
+                </div>
+                <p class="text-[11px] text-zinc-500 pr-6">${pl.desc}</p>
+              </div>
+              <div class="text-left shrink-0">
+                <span class="text-xs font-black text-zinc-950 block">${formatPrice(pl.price)}</span>
+                ${
+                  pl.monthlyPrice > 0
+                    ? `<span class="text-[10px] font-semibold text-blue-600 block mt-0.5">+ ${formatPrice(pl.monthlyPrice)}/ماه</span>`
+                    : ''
+                }
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      document.getElementById('selected-plan-items').innerHTML = plan.items
+        .map(it => `<li class="flex items-start gap-2"><span class="${plan.isAi ? 'text-blue-600' : 'text-zinc-950'} font-bold mt-0.5">✓</span><span>${it}</span></li>`)
+        .join('');
+
+      document.getElementById('selected-plan-price').textContent = formatPrice(plan.price);
+      document.getElementById('mobile-sticky-plan-name').textContent = plan.name;
+      document.getElementById('mobile-sticky-price').textContent = formatPrice(plan.price);
+
+      const monthlyRow = document.getElementById('selected-plan-monthly-row');
+      if (plan.monthlyPrice > 0) {
+        monthlyRow.classList.remove('hidden');
+        document.getElementById('selected-plan-monthly').textContent = formatPrice(plan.monthlyPrice) + ' / ماه';
+      } else {
+        monthlyRow.classList.add('hidden');
+      }
+    }
+
+    function initProductPage() {
+      document.title = `${currentProduct.title} | اسکریپت‌مارکت`;
+      document.getElementById('product-breadcrumb').textContent = currentProduct.title;
+      document.getElementById('product-title').textContent = currentProduct.title;
+      document.getElementById('product-description').textContent = currentProduct.description;
+      document.getElementById('product-badge-pill').textContent = currentProduct.badge;
+      const stats = getProductRatingStats(currentProduct.id);
+      document.getElementById('product-trust-sales').textContent = `★ ${stats.averageFa} (${stats.countFa} نظر) • ${new Intl.NumberFormat('fa-IR').format(currentProduct.sales)} خرید موفق`;
+
+      document.getElementById('product-badges').innerHTML = [
+        `<span class="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">${currentProduct.categoryLabel}</span>`,
+        ...currentProduct.tech.map(
+          t => `<span class="px-3 py-1 rounded-full bg-white border border-zinc-200 text-zinc-600 text-xs font-medium">${t}</span>`
+        )
+      ].join('');
+
+      document.getElementById('product-features-grid').innerHTML = currentProduct.features
+        .map(
+          f => `
+          <div class="p-4 rounded-xl bg-white border border-zinc-200 flex items-start gap-2.5">
+            <span class="text-zinc-950 font-bold mt-0.5">✓</span>
+            <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${f}</p>
+          </div>`
+        )
+        .join('');
+
+      const modulesSection = document.getElementById('modules');
+      if (modulesSection) {
+        modulesSection.classList.toggle('hidden', currentProduct.id !== 'shoes-shop-pro');
+      }
+      const guideSection = document.getElementById('capabilities-guide');
+      if (guideSection) {
+        guideSection.classList.toggle('hidden', currentProduct.id !== 'shoes-shop-pro');
+      }
+
+      if (selectedPlanIndex >= currentProduct.plans.length) selectedPlanIndex = 0;
+      renderSidebarPlans();
+      renderRatingSection();
+    }
+
+    let selectedStars = 5;
+
+    function setStarInput(starVal) {
+      selectedStars = starVal;
+      document.querySelectorAll('.star-pick-btn').forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle('text-amber-500', val <= selectedStars);
+        btn.classList.toggle('text-zinc-300', val > selectedStars);
+      });
+      const label = document.getElementById('selected-star-label');
+      if (label) {
+        label.textContent = `${new Intl.NumberFormat('fa-IR').format(selectedStars)} از ۵ ستاره`;
+      }
+    }
+
+    function handleRatingSubmit(e) {
+      e.preventDefault();
+      const author = document.getElementById('rating-author-input').value;
+      const comment = document.getElementById('rating-comment-input').value;
+      const ok = submitProductRating(currentProduct.id, selectedStars, author, comment);
+      if (ok) {
+        initProductPage();
+      }
+    }
+
+    function renderRatingSection() {
+      const stats = getProductRatingStats(currentProduct.id);
+      document.getElementById('rating-avg-number').textContent = stats.averageFa;
+      document.getElementById('rating-total-count').textContent = `میانگین از ${stats.countFa} امتیاز ثبت‌شده`;
+
+      const fullStars = Math.round(stats.rawAverage);
+      document.getElementById('rating-avg-stars').innerHTML = [1, 2, 3, 4, 5]
+        .map(i => `<span class="${i <= fullStars ? 'text-amber-500' : 'text-zinc-200'}">★</span>`)
+        .join('');
+
+      document.getElementById('rating-distribution-bars').innerHTML = [5, 4, 3, 2, 1]
+        .map(star => {
+          const cnt = stats.distribution[star] || 0;
+          const pct = stats.count > 0 ? Math.round((cnt / stats.count) * 100) : 0;
+          return `
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 text-zinc-600 shrink-0">${new Intl.NumberFormat('fa-IR').format(star)} ستاره</span>
+              <div class="flex-1 h-2 rounded-full bg-zinc-100 overflow-hidden">
+                <div class="h-full bg-zinc-950 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <span class="w-6 text-left text-zinc-500 shrink-0">${new Intl.NumberFormat('fa-IR').format(cnt)}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      const formBox = document.getElementById('rating-form-box');
+      if (hasPurchasedProduct(currentProduct.id)) {
+        formBox.innerHTML = `
+          <form onsubmit="handleRatingSubmit(event)" class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-zinc-950">امتیاز خود را ثبت کنید (خریدار تاییدشده)</span>
+              <span id="selected-star-label" class="text-xs font-semibold text-amber-600">۵ از ۵ ستاره</span>
+            </div>
+            <div class="flex items-center gap-1 text-2xl" dir="ltr">
+              ${[1, 2, 3, 4, 5]
+                .map(
+                  s => `<button type="button" onclick="setStarInput(${s})" data-star="${s}" aria-label="${s} ستاره" class="star-pick-btn text-amber-500 hover:scale-110 transition">★</button>`
+                )
+                .join('')}
+            </div>
+            <input id="rating-author-input" type="text" placeholder="نام شما (مثلاً: علی رضایی)" class="w-full px-3.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200 focus:border-zinc-950 focus:bg-white focus:outline-none text-xs text-zinc-900 placeholder-zinc-400" />
+            <textarea id="rating-comment-input" rows="2" placeholder="تجربه خود از کیفیت کد و امکانات محصول را بنویسید..." class="w-full px-3.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200 focus:border-zinc-950 focus:bg-white focus:outline-none text-xs text-zinc-900 placeholder-zinc-400"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+              ثبت امتیاز ۵ ستاره
+            </button>
+          </form>
+        `;
+        setStarInput(selectedStars);
+      } else {
+        formBox.innerHTML = `
+          <div class="space-y-3 py-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-[11px] font-semibold">
+              محدود به خریداران تاییدشده
+            </div>
+            <h3 class="text-sm font-bold text-zinc-950">برای ثبت امتیاز، ابتدا این محصول را تهیه کنید</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              برای حفظ اعتبار میانگین امتیازها، فقط کاربرانی که این محصول را خریداری کرده‌اند می‌توانند از ۱ تا ۵ ستاره امتیاز بدهند. (در این دمو پس از افزودن به سبد و زدن دکمه «تسویه‌حساب آنلاین»، فرم امتیازدهی برای شما باز می‌شود.)
+            </p>
+            <button onclick="addSelectedPlanToCart()" class="px-4 py-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition">
+              خرید محصول و تست امتیازدهی
+            </button>
+          </div>
+        `;
+      }
+
+      document.getElementById('rating-reviews-list').innerHTML = stats.reviews
+        .map(
+          rev => `
+          <div class="rounded-2xl bg-white border border-zinc-200 p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-zinc-950">${rev.author}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-medium">خریدار تاییدشده</span>
+              </div>
+              <span class="text-xs text-amber-500">${'★'.repeat(rev.stars)}${'☆'.repeat(5 - rev.stars)}</span>
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed">${rev.comment}</p>
+            <div class="text-[10px] text-zinc-400">${rev.date}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const VIDEO_CHAPTERS = [
+      {
+        num: '۰۱',
+        title: 'معرفی کلی، معماری ماژولار و پنل Filament 5',
+        duration: '01:00',
+        description: 'در این ویدیوی ۱ دقیقه‌ای با ساختار کلی پروژه اسکریپت فروشگاه‌ساز آشنا می‌شوید؛ نحوه تفکیک بیش از ۳۵ ماژول مستقل، داشبورد مدیریتی سریع با Filament 5 و تقویم کاملاً شمسی.',
+        bullets: ['ساختار پوشه‌بندی nwidart/laravel-modules', 'معرفی پنل ادمین فارسی و راست‌چین', 'نمودارهای فروش لحظه‌ای با Trend', 'مدیریت سطح دسترسی نقش‌ها (Spatie Permission)'],
+        modules: ['ecommerce', 'Permission', 'User']
+      },
+      {
+        num: '۰۲',
+        title: 'ویترین فروشگاه، اسلایدر، بنر و منوساز پویا',
+        duration: '01:00',
+        description: 'نمایش صفحه اصلی فروشگاه و نحوه چیدمان بخش‌های تبلیغاتی بدون نیاز به کدنویسی. مدیر سایت در چند ثانیه می‌تواند اسلایدرها، بنرهای مناسبتی و منوی درختی را تغییر دهد.',
+        bullets: ['مدیریت اسلایدرهای واکنش‌گرا', 'تعریف بنرهای تبلیغاتی زمان‌بندی‌شده', 'ساخت مگامنو و دسته‌بندی‌های چندسطحی', 'طراحی ریسپانسیو موبایل با Tailwind v4'],
+        modules: ['Slider', 'Banner', 'Menu', 'Category']
+      },
+      {
+        num: '۰۳',
+        title: 'مدیریت محصولات، رنگ، سایز و ویژگی‌های فنی',
+        duration: '01:00',
+        description: 'قلب تپنده فروشگاه! در این بخش می‌بینید چطور برای هر محصول تنوع سایز و رنگ (Variant)، برند، گالری تصاویر و جدول مشخصات فنی (Attribute & Property) تعریف می‌شود.',
+        bullets: ['تعریف نامحدود رنگ و سایز برای هر کالا', 'قیمت‌گذاری و تصویر اختصاصی برای هر تنوع', 'اتصال برندها و فیلترهای پیشرفته جستجو', 'مدیریت مدیا و بهینه‌سازی خودکار تصاویر'],
+        modules: ['Product', 'Variant', 'Attribute', 'Property', 'Brand']
+      },
+      {
+        num: '۰۴',
+        title: 'انبارداری هوشمند، موجودی لحظه‌ای و خروجی اکسل',
+        duration: '01:00',
+        description: 'کنترل دقیق موجودی انبار برای جلوگیری از فروش کالای ناموجود. با هر سفارش، موجودی همان سایز و رنگ به صورت اتمیک کسر می‌شود و در صورت لغو سفارش به انبار برمی‌گردد.',
+        bullets: ['ثبت ورودی و خروجی انبار (Stock Ledger)', 'کسر خودکار موجودی هنگام پرداخت موفق', 'خروجی و ورود گروهی اطلاعات با Excel', 'پشتیبانی از واحد پول تومان و ارزهای مختلف'],
+        modules: ['Stock', 'Product', 'Variant']
+      },
+      {
+        num: '۰۵',
+        title: 'سبد خرید، ثبت سفارش، آدرس‌ها و حمل‌ونقل',
+        duration: '01:00',
+        description: 'بررسی تجربه کاربری مشتری از لحظه افزودن کالا به سبد خرید تا انتخاب آدرس، محاسبه هزینه ارسال بر اساس روش حمل‌ونقل و پیگیری وضعیت مرسوله.',
+        bullets: ['سبد خرید سریع با Livewire 4 بدون رفرش', 'ثبت چند آدرس روی نقشه و کد پستی', 'تعریف روش‌های ارسال (پست، تیپاکس، پیک)', 'پیگیری مراحل سفارش در پنل مشتری'],
+        modules: ['Cart', 'Order', 'Address', 'Transport', 'Client']
+      },
+      {
+        num: '۰۶',
+        title: 'اتصال به درگاه پرداخت ایرانی، کد تخفیف و کمپین',
+        duration: '01:00',
+        description: 'آموزش تنظیم درگاه‌های بانکی ایران با پکیج Shetabit، ساخت کدهای تخفیف درصدی یا مبلغی، و اجرای کمپین‌های فروش ویژه (شگفت‌انگیز) با شمارشگر معکوس.',
+        bullets: ['پشتیبانی از زرین‌پال، ملت، سامان و پارسیان', 'ساخت کد تخفیف محدود به کاربر یا دسته‌بندی', 'تعریف کمپین‌های فروش زمان‌دار (Campaign)', 'مدیریت پیشنهادهای لحظه‌ای (Offer)'],
+        modules: ['Payment', 'Discount', 'Campaign', 'Offer']
+      },
+      {
+        num: '۰۷',
+        title: 'باشگاه مشتریان (Club)، نظرات و علاقه‌مندی‌ها',
+        duration: '01:00',
+        description: 'افزایش نرخ بازگشت مشتریان با سیستم باشگاه وفاداری! مشتریان با هر خرید یا ثبت نظر امتیاز می‌گیرند و می‌توانند کالاهای محبوب خود را در لیست علاقه‌مندی‌ها ذخیره کنند.',
+        bullets: ['امتیازدهی خودکار به ازای هر خرید', 'تبدیل امتیاز به بن تخفیف خرید بعدی', 'تایید و مدیریت دیدگاه‌ها و امتیاز ستاره‌ای', 'لیست علاقه‌مندی‌های کاربر (Bookmark)'],
+        modules: ['Club', 'Comment', 'Bookmark']
+      },
+      {
+        num: '۰۸',
+        title: 'دستیار هوشمند مدیریت سیستم (AiAgent) و پردازش بارنامه',
+        duration: '01:00',
+        description: 'مدیریت کامل انبار و فروش با هوش مصنوعی متصل به هسته سیستم! می‌توانید از آن گزارش فروش و ورودی/خروجی انبار بگیرید یا با ارسال عکس بارنامه و قفسه انبار موجودی را کم و زیاد کنید (آماده اتصال به ربات تلگرام و بله).',
+        bullets: ['گزارش لحظه‌ای فروش و ورودی/خروجی انبار', 'کم و زیاد کردن موجودی با ارسال عکس بارنامه یا انبار', 'آماده اتصال به ربات تلگرام و پیام‌رسان بله', 'تولید خودکار محتوای سئو و محصول با AiContent'],
+        modules: ['AiAgent', 'AiContent', 'Stock']
+      },
+      {
+        num: '۰۹',
+        title: 'CRM، تیکتینگ، تسک‌دهی کارکنان و چت داخلی پرسنل',
+        duration: '01:00',
+        description: 'مدیریت یکپارچه ارتباط با مشتریان (CRM) و تیم فروش! علاوه بر تیکت پشتیبانی و پرونده مشتریان، سیستم تسک‌دهی به کارکنان (TaskManagement) و چت داخلی پرسنلی (StaffChat) مستقیماً داخل پنل قرار دارد.',
+        bullets: ['مدیریت پرونده مشتریان (CRM) و تیکت پشتیبانی', 'سیستم تسک‌دهی و ارجاع وظایف به کارکنان', 'گفتگوی لحظه‌ای داخلی بین پرسنل (StaffChat)', 'مدیریت سوالات متداول (FAQ) و فرم تماس'],
+        modules: ['Ticket', 'StaffChat', 'TaskManagement', 'Client', 'Contact']
+      },
+      {
+        num: '۱۰',
+        title: 'سئو حرفه‌ای، وبلاگ، لاگ تغییرات و نصب سریع',
+        duration: '01:00',
+        description: 'در ویدیوی پایانی، ابزارهای سئوی خودکار (Sitemap و متاتگ‌ها)، سیستم وبلاگ، ثبت گزارش تمام فعالیت‌های مدیران (AuditLog) و مراحل نصب اسکریپت روی هاست را می‌بینید.',
+        bullets: ['تولید خودکار نقشه سایت (Spatie Sitemap)', 'تنظیم متاتگ‌ها و اسکیما با SEOTools', 'ثبت تاریخچه تمام تغییرات مدیران (AuditLog)', 'راه‌اندازی سریع با دستور composer setup'],
+        modules: ['Seo', 'Blog', 'AuditLog', 'Auth']
+      }
+    ];
+
+    const requestedCh = Number(params.get('ch'));
+    let activeIndex = Number.isInteger(requestedCh) && requestedCh >= 0 && requestedCh < VIDEO_CHAPTERS.length ? requestedCh : 0;
+    let watchedSet = new Set([activeIndex]);
+    let isPlaying = false;
+    let elapsedSec = 0;
+    let playTimer = null;
+    const speeds = [1, 1.5, 2];
+    let speedIndex = 0;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderChaptersList() {
+      const list = document.getElementById('chapters-list');
+      list.innerHTML = VIDEO_CHAPTERS.map((ch, idx) => {
+        const isActive = idx === activeIndex;
+        const isWatched = watchedSet.has(idx);
+        return `
+          <button onclick="selectChapter(${idx})" class="w-full text-right p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${
+            isActive
+              ? 'bg-zinc-950 border-zinc-950 text-white'
+              : 'bg-zinc-50 border-zinc-200/80 hover:border-zinc-300 hover:bg-white'
+          }">
+            <span class="w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0 ${
+              isActive
+                ? 'bg-white text-zinc-950'
+                : isWatched
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-white border border-zinc-200 text-zinc-600'
+            }">
+              ${isActive ? '▶' : ch.num}
+            </span>
+            <span class="text-xs font-medium ${isActive ? 'text-white' : 'text-zinc-800'} truncate flex-1">${ch.title}</span>
+            <span class="text-[10px] font-mono ${isActive ? 'text-zinc-300' : 'text-zinc-400'} shrink-0">${ch.duration}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderActiveChapter() {
+      const ch = VIDEO_CHAPTERS[activeIndex];
+      document.getElementById('player-chapter-badge').textContent = `بخش ${ch.num} از ۱۰`;
+      document.getElementById('player-overlay-title').textContent = ch.title;
+      document.getElementById('detail-kicker').textContent = `توضیحات بخش ${ch.num}`;
+      document.getElementById('detail-title').textContent = ch.title;
+      document.getElementById('detail-description').textContent = ch.description;
+
+      document.getElementById('detail-bullets').innerHTML = ch.bullets
+        .map(b => `<li class="flex items-start gap-2"><span class="text-zinc-950 font-bold mt-0.5">✓</span><span>${b}</span></li>`)
+        .join('');
+
+      document.getElementById('detail-modules').innerHTML = ch.modules
+        .map(m => `<span class="px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-700 text-[11px] font-mono">${m}</span>`)
+        .join('');
+
+      const count = watchedSet.size;
+      document.getElementById('watched-count').textContent = new Intl.NumberFormat('fa-IR').format(count);
+      document.getElementById('watched-progress-bar').style.width = `${(count / VIDEO_CHAPTERS.length) * 100}%`;
+
+      updatePlayerProgressUI();
+      renderChaptersList();
+    }
+
+    function selectChapter(idx) {
+      stopPlayback();
+      elapsedSec = 0;
+      activeIndex = idx;
+      watchedSet.add(idx);
+      renderActiveChapter();
+    }
+
+    function prevChapter() {
+      selectChapter(activeIndex > 0 ? activeIndex - 1 : VIDEO_CHAPTERS.length - 1);
+    }
+
+    function nextChapter() {
+      selectChapter(activeIndex < VIDEO_CHAPTERS.length - 1 ? activeIndex + 1 : 0);
+    }
+
+    function updatePlayerProgressUI() {
+      document.getElementById('player-current-time').textContent = formatTime(elapsedSec);
+      document.getElementById('video-progress-bar').style.width = `${(elapsedSec / 60) * 100}%`;
+    }
+
+    function startTimer() {
+      clearInterval(playTimer);
+      const intervalMs = Math.round(1000 / speeds[speedIndex]);
+      playTimer = setInterval(() => {
+        elapsedSec += 1;
+        if (elapsedSec >= 60) {
+          elapsedSec = 60;
+          updatePlayerProgressUI();
+          stopPlayback();
+          if (activeIndex < VIDEO_CHAPTERS.length - 1) setTimeout(() => nextChapter(), 700);
+          return;
+        }
+        updatePlayerProgressUI();
+      }, intervalMs);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      clearInterval(playTimer);
+      document.getElementById('play-icon').classList.remove('hidden');
+      document.getElementById('pause-icon').classList.add('hidden');
+      document.getElementById('player-idle-caption').classList.remove('opacity-20');
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopPlayback();
+        return;
+      }
+      isPlaying = true;
+      document.getElementById('play-icon').classList.add('hidden');
+      document.getElementById('pause-icon').classList.remove('hidden');
+      document.getElementById('player-idle-caption').classList.add('opacity-20');
+      startTimer();
+    }
+
+    function cyclePlaybackSpeed() {
+      speedIndex = (speedIndex + 1) % speeds.length;
+      document.getElementById('speed-btn').textContent = `${speeds[speedIndex]}x`;
+      if (isPlaying) startTimer();
+    }
+
+    function seekVideo(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = rect.right - e.clientX;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      elapsedSec = Math.round(ratio * 60);
+      updatePlayerProgressUI();
+    }
+
+    const TECH_TABS = {
+      quickstart: `
+        <div class="space-y-4">
+          <h3 class="text-sm font-extrabold text-zinc-950">راه‌اندازی پروژه در ۳ دستور ساده</h3>
+          <div class="space-y-2 font-mono text-xs" dir="ltr">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-zinc-950 text-zinc-100">
+              <span class="truncate">composer setup</span>
+              <button onclick="copyCmd('composer setup')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-sans shrink-0">کپی</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-zinc-950 text-zinc-100">
+              <span class="truncate">php artisan migrate --seed</span>
+              <button onclick="copyCmd('php artisan migrate --seed')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-sans shrink-0">کپی</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-zinc-950 text-zinc-100">
+              <span class="truncate">npm run build && php artisan serve</span>
+              <button onclick="copyCmd('npm run build && php artisan serve')" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-sans shrink-0">کپی</button>
+            </div>
+          </div>
+        </div>
+      `,
+      changelog: `
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-950">نسخه ۲.۴.۰ (جدید)</span>
+              <span class="text-[11px] text-zinc-500">دی ۱۴۰۵</span>
+            </div>
+            <p class="text-xs text-zinc-600">ارتقا به Laravel 13 و Filament 5.11، بهبود سرعت داشبورد و افزودن دستیار هوش مصنوعی.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-950">نسخه ۲.۳.۰</span>
+              <span class="text-[11px] text-zinc-500">آذر ۱۴۰۵</span>
+            </div>
+            <p class="text-xs text-zinc-600">افزودن سیستم انبارداری چندانباره (Stock Ledger)، خروجی اکسل و باشگاه مشتریان.</p>
+          </div>
+        </div>
+      `,
+      reviews: `
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-zinc-950">امیرحسین رضایی</span>
+              <span>★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed">ساختار ماژولارش فوق‌العاده تمیز نوشته شده؛ در کمتر از یک روز فروشگاه مشتری رو با درگاه زرین‌پال بالا آوردیم.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-zinc-950">نگار محمدی</span>
+              <span>★★★★★</span>
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed">بخش دستیار هوش مصنوعی و تولید محتوای سئو خیلی در زمان تیم ما صرفه‌جویی کرد. پشتیبانی هم عالی بود.</p>
+          </div>
+        </div>
+      `
+    };
+
+    function switchTechTab(key) {
+      document.querySelectorAll('.tech-tab-btn').forEach(btn => {
+        const active = btn.dataset.techTab === key;
+        btn.className = active
+          ? 'tech-tab-btn px-4 py-2 rounded-lg bg-zinc-950 text-white text-xs font-semibold transition'
+          : 'tech-tab-btn px-4 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-950 text-xs font-medium transition';
+      });
+      document.getElementById('tech-tab-content').innerHTML = TECH_TABS[key];
+    }
+
+    function copyCmd(text) {
+      navigator.clipboard?.writeText(text);
+      showToast('دستور کپی شد');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 'ArrowLeft') {
+        nextChapter();
+      } else if (e.key === 'ArrowRight') {
+        prevChapter();
+      }
+    });
+
+    initProductPage();
+    switchTechTab('quickstart');
+    renderActiveChapter();
+  </script>
+</body>
+</html>
